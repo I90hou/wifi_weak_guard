@@ -1,0 +1,6 @@
+id=wifi_weak_guard
+name=WiFi 弱信号守护 v2
+version=v2.0.1
+versionCode=201
+author=wifi_weak_guard contributors
+description=KernelSU Shell 弱信号 Wi-Fi 守护：读取 RSSI/频段/链路速率，ping 网关区分链路故障与互联网不可达；-78dBm 观察、<-83dBm 且链路差快速断开、20s 持续断开、90s 冷却、滞回；优先 restrict 断开当前关联而不关射频；断开前检查移动数据、断开后校验默认网络切换；支持 enabled/monitor/disabled 三模式与日志轮转。仅操作 Wi-Fi，不修改 SIM/移动数据设置、路由、代理规则或系统分区。免责声明：仅供研究学习，不保证可用或兼容，风险自负。
