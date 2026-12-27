@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ============================================================
-# wifi_guardd.sh — 弱信号 Wi-Fi 守护进程 v2.0.1 (KernelSU root)
+# wifi_guardd.sh — 弱信号 Wi-Fi 守护进程 v2.0.2 (KernelSU root)
 # 适用: KernelSU root 环境（不同 Android/ROM 的命令支持不同，请先用 wifi_guard.sh test 检查）
 #
 # 只读采集: iw link -> RSSI/频段/链路速率; ping 网关/国内目标 -> 链路质量
@@ -899,7 +899,7 @@ main() {
   save_metrics
   save_state
 
-  log "event=DAEMON_START pid=$$ ver=2.0.1 mode=$MODE cfg[observe=$RSSI_OBSERVE fast=$RSSI_FAST recover=$RSSI_RECOVER weak_duration=$WEAK_DURATION cooldown=$COOLDOWN method=$DISCONNECT_METHOD fast_quality=$FAST_QUALITY gw_loss_bad=$GW_LOSS_BAD gw_rtt_bad=$GW_RTT_BAD rate_min=$LINK_RATE_MIN inet_check=$INTERNET_CHECK intervals=${INTERVAL_SCREEN_ON}/${INTERVAL_SCREEN_OFF}/${INTERVAL_WEAK} quality_stable=${QUALITY_STABLE_INTERVAL} quality_weak=${QUALITY_WEAK_INTERVAL}]"
+  log "event=DAEMON_START pid=$$ ver=2.0.2 mode=$MODE cfg[observe=$RSSI_OBSERVE fast=$RSSI_FAST recover=$RSSI_RECOVER weak_duration=$WEAK_DURATION cooldown=$COOLDOWN method=$DISCONNECT_METHOD fast_quality=$FAST_QUALITY gw_loss_bad=$GW_LOSS_BAD gw_rtt_bad=$GW_RTT_BAD rate_min=$LINK_RATE_MIN inet_check=$INTERNET_CHECK intervals=${INTERVAL_SCREEN_ON}/${INTERVAL_SCREEN_OFF}/${INTERVAL_WEAK} quality_stable=${QUALITY_STABLE_INTERVAL} quality_weak=${QUALITY_WEAK_INTERVAL}]"
 
   # 致命命令缺失检查(只记录，不退出)
   command -v iw >/dev/null 2>&1 || log "event=WARN cmd=iw missing fallback=cmd_wifi_status"

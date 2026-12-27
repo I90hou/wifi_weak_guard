@@ -2,10 +2,11 @@
 
 纯 KernelSU Shell 模块：解决手机处于弱 Wi-Fi 环境时，Android 仍坚持连接 Wi-Fi、不及时切换移动数据的问题。
 
-> **免责声明（请务必阅读）**
-> 本项目仅用于开发者个人研究、学习与技术交流，**不保证可用**，不保证兼容任何设备、Android 版本、ROM 或 KernelSU 版本，也不提供任何明示或暗示的稳定性、安全性或适用性保证。模块会改变 Wi-Fi 连接行为并调用系统 `cmd wifi` 命令，可能造成 Wi-Fi 断开、无法重连、移动数据切换异常或额外耗电等网络相关问题。使用风险完全自负；作者与贡献者不对任何直接或间接损失、设备故障、数据丢失、网络/账号问题或法律责任负责。请自行确认当地法律法规与运营商条款。详见 `LICENSE`。
+> **免责声明与许可证（请务必阅读）**
+> - **本项目按 GNU General Public License v3.0（GPL-3.0）发布**（完整许可证见 `LICENSE`）。GPL-3.0 允许包括商业用途在内的使用、修改与再分发，但分发本项目或其衍生作品时须遵守 GPL-3.0 的义务（提供对应源代码、保留版权与许可声明、附上许可证文本等）。
+> - 本项目按“现状”提供，**不保证可用**，不保证兼容任何设备、Android 版本、ROM 或 KernelSU 版本，也不提供任何明示或暗示的稳定性、安全性或适用性保证。模块会改变 Wi-Fi 连接行为并调用系统 `cmd wifi` 命令，可能造成 Wi-Fi 断开、无法重连、移动数据切换异常或额外耗电等网络相关问题。使用风险自负；作者与贡献者不对任何直接或间接损失、设备故障、数据丢失、网络/账号问题或法律责任负责（以 GPL-3.0 及适用法律为准）。请自行确认当地法律法规与运营商条款。上述说明不构成对 GPL-3.0 许可范围的额外限制。
 
-- v2.0.1 在 v2.0.0 基础上修复/增强 WebUI 配置页面加载稳定性，保持原有状态机、断开策略、移动网络保护、日志与指标能力。
+- v2.0.2 在 v2.0.0 基础上修复/增强 WebUI 配置页面加载稳定性，保持原有状态机、断开策略、移动网络保护、日志与指标能力。
 - 只读采集系统信息；只操作 Wi-Fi（优先断开当前关联而**不关射频**）；不修改系统分区、Framework、内核、SIM/移动数据设置、APN、路由表、rmnet 接口、Clash/TPROXY 规则。
 - 所有阈值、检测间隔与行为均可在配置文件中调整。
 
@@ -15,7 +16,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `module.prop` | 模块信息（id=wifi_weak_guard，v2.0.1 / versionCode 201） |
+| `module.prop` | 模块信息（id=wifi_weak_guard，v2.0.2 / versionCode 201） |
 | `config.conf` | 默认配置模板（首次安装复制到 `/data/adb/wifi_weak_guard/config.conf`） |
 | `service.sh` | 开机 late_start 服务：等 `sys.boot_completed` 后调用 `wifi_guard.sh start` |
 | `action.sh` | KernelSU 模块卡片“执行”按钮：显示状态与最近日志 |
@@ -23,8 +24,8 @@
 | `bin/wifi_guardd.sh` | 单实例守护进程（状态机、探测、断开、冷却、日志、指标） |
 | `bin/wifi_guard.sh` | 控制脚本 / WebUI 后端（start/stop/status/set-config/metrics…） |
 | `webroot/index.html` | KernelSU WebUI 页面（状态、配置、日志、指标） |
-| `build.sh` | 宿主机打包脚本：`./build.sh` 生成 `dist/wifi_weak_guard-v2.0.1.zip`；可选 `ADB_DEVICE=<序列号> ./build.sh install` |
-| `LICENSE` | MIT 许可 + 免责声明 |
+| `build.sh` | 宿主机打包脚本：`./build.sh` 生成 `dist/wifi_weak_guard-v2.0.2.zip`；可选 `ADB_DEVICE=<序列号> ./build.sh install` |
+| `LICENSE` | GNU GPL-3.0 许可证全文 |
 
 运行时数据目录 `/data/adb/wifi_weak_guard/`：`config.conf`、`wifi_guard.log`(.1/.2)、`status`、`state`、`metrics`、`run/guard.pid`、`disabled`、`config.conf.v1.bak`（升级备份）。
 
@@ -153,13 +154,13 @@
 ## 7. 安装、升级、卸载
 
 ### 安装 / 升级（KernelSU 管理器刷入 ZIP，或手动）
-1. 下载 Release 中的 `wifi_weak_guard-v2.0.1.zip`。
+1. 下载 Release 中的 `wifi_weak_guard-v2.0.2.zip`。
 2. 在 KernelSU 管理器中安装该 ZIP 并重启；或解压后手动复制到 `/data/adb/modules/wifi_weak_guard/`（保持 `service.sh`、`action.sh`、`uninstall.sh`、`bin/*.sh` 可执行，`webroot/index.html` 可读）。
 3. 首次安装写入默认配置到 `/data/adb/wifi_weak_guard/config.conf`；从 v2 升级会保留已有 v2 配置；若检测到无 `MODE=` 的 v1 配置，会备份为 `config.conf.v1.bak` 后写入 v2 默认配置。
 
 ### 打包（可选）
 ```sh
-./build.sh                              # 生成 dist/wifi_weak_guard-v2.0.1.zip
+./build.sh                              # 生成 dist/wifi_weak_guard-v2.0.2.zip
 ADB_DEVICE=<设备序列号> ./build.sh install  # 通过 adb 安装并重启守护进程（需 root）
 ```
 > 所有操作均需自行确认环境与风险；`ADB_DEVICE` 为运行命令时传入，脚本不内置任何设备信息。
@@ -208,7 +209,7 @@ sh $G uninstall
 ## 10. WebUI 说明与故障排查
 
 - 从 KernelSU 管理器 → 模块 → “WiFi 弱信号守护 v2” → WebUI 打开；页面支持状态查看、阈值/模式配置、重启、日志与指标查看。
-- v2.0.1 修复/增强：
+- v2.0.2 修复/增强：
   - 增加 `Cache-Control: no-store` 与内联 favicon，避免 WebView 缓存旧页面或 favicon 请求失败；
   - `status-json` 改为单次 awk 生成（显著减少子进程 fork），并将 WebUI 轮询改为 10s/30s、防重叠、页面不可见时暂停；
   - 命令执行增加 12s 超时保护与页面错误提示条，初始化失败/读取失败会明确显示原因而不是一直“读取中”。
@@ -242,9 +243,9 @@ sh $G uninstall
 
 ## 13. 变更日志
 
-**v2.0.1**
+**v2.0.2**
 - 修复/增强 WebUI 配置界面加载：增加禁止缓存 meta、内联 favicon、顶层错误/加载提示、命令执行超时保护、轮询防重叠与页面隐藏暂停；`status-json` 改为单次 awk 生成，消除每次轮询 4~5 秒的卡顿与大量子进程。
-- 模块更名去除设备型号后缀，作者改为通用贡献者标识，版本号升级到 v2.0.1 / versionCode 201；补充免责声明与宿主机打包脚本。
+- 模块更名去除设备型号后缀，作者改为通用贡献者标识，版本号升级到 v2.0.2 / versionCode 201；补充免责声明与宿主机打包脚本。
 
 **v2.0.0**
 - 新增：频段(2.4/5/6GHz)、频率、TX/RX 链路速率读取；`cmd wifi status` 回退；sysfs 亮度判断屏幕状态（0 fork）。
@@ -253,3 +254,13 @@ sh $G uninstall
 - 新增：`DISCONNECT_METHOD=restrict`（断当前关联不关射频），冷却结束 `stop-restricting` + `start-scan`，冷却期防自动重连。
 - 新增：断开前只读检查移动数据（兼容双卡 `mobile_data1..4`），断开后校验默认网络切换并记录 `switch_result`。
 - 新增：`MODE=enabled|monitor|disabled`；`enable/disable/mode` 子命令与 `disabled` 标记；全部阈值可配置并强校验；日志轮转；`metrics` 指标采集；`status-json`；WebUI。
+
+---
+
+## 14. License
+
+本项目采用 **GNU General Public License v3.0（GPL-3.0）**，完整未经修改的许可证文本见 `LICENSE`。
+
+- 允许包括商业用途在内的使用、修改与再分发；分发衍生作品或二进制时须遵守 GPL-3.0 的相应义务，包括向接收者提供对应源代码、保留版权与许可声明、附带许可证文本等。
+- 本项目按“现状”提供，不附带任何明示或默示的担保；使用风险自负。
+- 源代码、构建脚本与安装包通过本仓库及对应的 GitHub Release 提供。

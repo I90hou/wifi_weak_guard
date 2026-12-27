@@ -1,12 +1,12 @@
 #!/bin/sh
 # 打包 / 部署脚本：本地打包 zip，可选通过 adb 安装到设备（需 root）
 # 用法:
-#   ./build.sh                               仅打包 dist/wifi_weak_guard-v2.0.1.zip
+#   ./build.sh                               仅打包 dist/wifi_weak_guard-v2.0.2.zip
 #   ADB_DEVICE=<序列号> ./build.sh install   打包并解压安装到设备并重启守护进程
 set -e
 cd "$(dirname "$0")"
 MODID=wifi_weak_guard
-VER=v2.0.1
+VER=v2.0.2
 ZIP="dist/${MODID}-${VER}.zip"
 DEV="${ADB_DEVICE:-}"
 ADB="${ADB:-adb}"

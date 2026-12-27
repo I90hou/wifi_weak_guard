@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# KernelSU 卸载脚本 v2.0.1: 在模块被删除前停止守护进程并清理持久数据
+# KernelSU 卸载脚本 v2.0.2: 在模块被删除前停止守护进程并清理持久数据
 # 同时确保如果守护进程曾 restrict 断开或关闭过 Wi-Fi，会恢复(不关射频/重新启用 Wi-Fi)
 
 MODDIR="${MODDIR:-${0%/*}}"

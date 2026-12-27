@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # ============================================================
-# wifi_guard.sh — 控制脚本 / WebUI 后端 v2.0.1
+# wifi_guard.sh — 控制脚本 / WebUI 后端 v2.0.2
 # 用法: sh wifi_guard.sh <start|stop|restart|enable|disable|mode> [值]
 #       sh wifi_guard.sh <status|status-json|metrics|test|log> [行数]
 #       sh wifi_guard.sh <get-config|set-config|set-one> ...
@@ -376,7 +376,7 @@ probe_text() {
 cmd_status() {
   local pid mode phase p ssid
   mode=$(cfg_get MODE)
-  echo "== wifi_weak_guard v2.0.1 状态 =="
+  echo "== wifi_weak_guard v2.0.2 状态 =="
   if daemon_pid >/dev/null 2>&1; then
     echo "守护进程: 运行中 (pid=$(daemon_pid))"
   else
@@ -545,7 +545,7 @@ EOF
     $1!="" { v[$1]=$2; next }
     END {
       printf "{\n"
-      printf "  \"module\": {\"id\":\"wifi_weak_guard\",\"version\":\"v2.0.1\",\"code\":201},\n"
+      printf "  \"module\": {\"id\":\"wifi_weak_guard\",\"version\":\"v2.0.2\",\"code\":202},\n"
       printf "  \"mode\": \"%s\",\n", esc(v["mode"])
       printf "  \"disabled\": %s,\n", (v["disabled"]=="1" ? "true" : "false")
       printf "  \"daemon\": {\"running\": %s, \"pid\": \"%s\"},\n", (v["running"]=="1" ? "true" : "false"), esc(v["pid"])
@@ -587,7 +587,7 @@ cmd_uninstall() {
   echo "如需彻底移除模块: 在 KernelSU/Magisk 管理器中卸载 wifi_weak_guard，或删除 $MODDIR 后重启。"
 }
 
-cmd_version() { echo "wifi_weak_guard v2.0.1 (code 201)"; }
+cmd_version() { echo "wifi_weak_guard v2.0.2 (code 202)"; }
 
 # ---------------- 入口 ----------------
 case "$1" in
